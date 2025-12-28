@@ -23,7 +23,7 @@ class Rules {
   businessHours?: any; // Can be expanded to a more specific schema if needed
 }
 
-@Schema({ timestamps: true })
+@Schema({ timestamps: true, collection: 'client_channel_configs' })
 export class ClientChannelConfig extends Document {
   @Prop({ type: Types.ObjectId, required: true, index: true })
   clientId: Types.ObjectId;

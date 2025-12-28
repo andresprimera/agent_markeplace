@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -12,12 +13,23 @@ import { ConversationsModule } from './conversations/conversations.module';
 import { MessagesModule } from './messages/messages.module';
 import { ToolResolutionModule } from './tool-resolution/tool-resolution.module';
 import { SeedModule } from './database/seeds/seed.module';
+import { AgentRatesModule } from './agent-rates/agent-rates.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot(process.env.MONGODB_URI || 'mongodb://localhost:27017/agent_marketplace'),
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+    MongooseModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        uri: configService.get<string>('MONGODB_URI') || 'mongodb://localhost:27017/agent_marketplace',
+      }),
+    }),
     ChannelsModule,
     AgentsModule,
+    AgentRatesModule,
     IntegrationTypesModule,
     IntegrationInstancesModule,
     ClientChannelConfigsModule,

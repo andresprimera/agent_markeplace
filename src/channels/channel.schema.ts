@@ -11,7 +11,7 @@ export enum ChannelDirection {
   OUTBOUND = 'outbound',
 }
 
-@Schema({ timestamps: true })
+@Schema({ timestamps: true, collection: 'channels' })
 export class Channel extends Document {
   @Prop({ required: true, unique: true, index: true })
   key: string;

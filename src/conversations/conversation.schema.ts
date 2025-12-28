@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
 
-@Schema({ timestamps: true })
+@Schema({ timestamps: true, collection: 'conversations' })
 export class Conversation extends Document {
   @Prop({ type: Types.ObjectId, required: true, index: true })
   clientId: Types.ObjectId;

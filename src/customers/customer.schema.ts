@@ -9,7 +9,7 @@ class ExternalId {
   value: string;
 }
 
-@Schema({ timestamps: true })
+@Schema({ timestamps: true, collection: 'customers' })
 export class Customer extends Document {
   @Prop()
   name?: string;

@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
-@Schema({ timestamps: true })
+@Schema({ timestamps: true, collection: 'integration_types' })
 export class IntegrationType extends Document {
   @Prop({ required: true, unique: true, index: true })
   key: string; // e.g., 'calendly', 'google_calendar'
