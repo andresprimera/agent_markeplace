@@ -1,0 +1,33 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { ChannelsModule } from './channels/channels.module';
+import { AgentsModule } from './agents/agents.module';
+import { IntegrationTypesModule } from './integration-types/integration-types.module';
+import { IntegrationInstancesModule } from './integration-instances/integration-instances.module';
+import { ClientChannelConfigsModule } from './client-channel-configs/client-channel-configs.module';
+import { CustomersModule } from './customers/customers.module';
+import { ConversationsModule } from './conversations/conversations.module';
+import { MessagesModule } from './messages/messages.module';
+import { ToolResolutionModule } from './tool-resolution/tool-resolution.module';
+import { SeedModule } from './database/seeds/seed.module';
+
+@Module({
+  imports: [
+    MongooseModule.forRoot(process.env.MONGODB_URI || 'mongodb://localhost:27017/agent_marketplace'),
+    ChannelsModule,
+    AgentsModule,
+    IntegrationTypesModule,
+    IntegrationInstancesModule,
+    ClientChannelConfigsModule,
+    CustomersModule,
+    ConversationsModule,
+    MessagesModule,
+    ToolResolutionModule,
+    SeedModule,
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}
