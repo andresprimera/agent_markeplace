@@ -30,6 +30,14 @@ export class AgentRate extends Document {
 
   @Prop({ default: true })
   isActive: boolean;
+
+  @Prop({
+    type: Number,
+    required: true,
+    // Represents total billable token units (input + output + others),
+    // normalized at the accounting layer.
+  })
+  includedTokens: number;
 }
 
 export const AgentRateSchema = SchemaFactory.createForClass(AgentRate);

@@ -1,13 +1,19 @@
 import { Injectable } from '@nestjs/common';
 import { ChannelsService } from '../../channels/channels.service';
 import { ChannelModality, ChannelDirection } from '../../channels/channel.schema';
+import { AppLoggerService } from '../../logger/logger.service';
 
 @Injectable()
 export class ChannelsSeed {
-  constructor(private readonly channelsService: ChannelsService) {}
+  constructor(
+    private readonly channelsService: ChannelsService,
+    private readonly logger: AppLoggerService,
+  ) {
+    this.logger.setContext('ChannelsSeed');
+  }
 
   async seed() {
-    console.log('Seeding channels...');
+    this.logger.log('Seeding channels...');
 
     // Check if WhatsApp channel already exists
     const existingWhatsApp = await this.channelsService.findByKey('whatsapp');
@@ -19,11 +25,11 @@ export class ChannelsSeed {
         modalities: [ChannelModality.CHAT],
         directions: [ChannelDirection.INBOUND, ChannelDirection.OUTBOUND],
       });
-      console.log('✓ Created WhatsApp channel:', whatsappChannel._id);
+      this.logger.log(`✓ Created WhatsApp channel: ${whatsappChannel._id}`);
     } else {
-      console.log('✓ WhatsApp channel already exists');
+      this.logger.log('✓ WhatsApp channel already exists');
     }
 
-    console.log('Channels seeding completed!');
+    this.logger.log('Channels seeding completed!');
   }
 }

@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { LoggerModule } from './logger/logger.module';
 import { ChannelsModule } from './channels/channels.module';
 import { AgentsModule } from './agents/agents.module';
 import { IntegrationTypesModule } from './integration-types/integration-types.module';
@@ -14,6 +15,7 @@ import { MessagesModule } from './messages/messages.module';
 import { ToolResolutionModule } from './tool-resolution/tool-resolution.module';
 import { SeedModule } from './database/seeds/seed.module';
 import { AgentRatesModule } from './agent-rates/agent-rates.module';
+import { WorkloadUsageModule } from './workload-usage/workload-usage.module';
 
 @Module({
   imports: [
@@ -27,6 +29,7 @@ import { AgentRatesModule } from './agent-rates/agent-rates.module';
         uri: configService.get<string>('MONGODB_URI') || 'mongodb://localhost:27017/agent_marketplace',
       }),
     }),
+    LoggerModule,
     ChannelsModule,
     AgentsModule,
     AgentRatesModule,
@@ -38,6 +41,7 @@ import { AgentRatesModule } from './agent-rates/agent-rates.module';
     MessagesModule,
     ToolResolutionModule,
     SeedModule,
+    WorkloadUsageModule,
   ],
   controllers: [AppController],
   providers: [AppService],
